@@ -1,0 +1,47 @@
+[
+  {
+    "id": "seed-001",
+    "transcript": "నా చిన్నప్పుడు, మా అమ్మ ప్రతి ఆదివారం పులిహోర చేసేది. చింతపండు, పల్లీలు, కరివేపాకు — ఆ రుచి ఇప్పటికీ నా నాలుకపై ఉంది. నేర్చుకోండి పిల్లలూ, ఈ రుచులు మన కుటుంబ సంపద.",
+    "speaker": "Thatha (Grandfather)",
+    "language": "te-IN",
+    "category": "Recipes",
+    "audioFile": null,
+    "createdAt": "2026-11-15T10:30:00.000Z"
+  },
+  {
+    "id": "seed-002",
+    "transcript": "Beta, hamesha yaad rakhna — mehnat ka koi shortcut nahi hota. Tumhare dada ji kehte the, 'Ped lagao, chhaon apne aap aayegi.' Zindagi mein patience rakho, sab accha hoga.",
+    "speaker": "Nani (Grandmother)",
+    "language": "hi-IN",
+    "category": "Blessings",
+    "audioFile": null,
+    "createdAt": "2026-11-10T14:15:00.000Z"
+  },
+  {
+    "id": "seed-003",
+    "transcript": "When I was young, we used to walk three miles to school every morning through the paddy fields. Your grandfather would pack us roti and mango pickle wrapped in a banana leaf. Those were simple but beautiful days. We had nothing, yet we had everything.",
+    "speaker": "Dadi (Grandmother)",
+    "language": "en-IN",
+    "category": "Life Stories",
+    "audioFile": null,
+    "createdAt": "2026-11-05T09:00:00.000Z"
+  },
+  {
+    "id": "seed-004",
+    "transcript": "పరీక్షలు బాగా రాయండి పిల్లలూ. భగవంతుడు మీకు తోడుగా ఉంటాడు. మా ఆశీర్వాదాలు ఎప్పుడూ మీతో ఉంటాయి. భయపడకండి, మీరు చాలా తెలివైనవారు.",
+    "speaker": "Ammamma (Grandmother)",
+    "language": "te-IN",
+    "category": "Blessings",
+    "audioFile": null,
+    "createdAt": "2026-11-01T07:30:00.000Z"
+  },
+  {
+    "id": "seed-005",
+    "transcript": "Aaj kal toh sab phone mein busy hain, lekin hamare zamane mein shaam ko sab milke chaupal pe baithte the. Kahaniyan sunate the, chai peete the. Woh pyaar aur apnapan — woh alag baat thi.",
+    "speaker": "Dada (Grandfather)",
+    "language": "hi-IN",
+    "category": "Life Stories",
+    "audioFile": null,
+    "createdAt": "2026-10-28T16:45:00.000Z"
+  }
+]

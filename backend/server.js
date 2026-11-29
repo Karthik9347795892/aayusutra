@@ -43,13 +43,20 @@ const ALLOWED_ORIGINS = [
   'http://localhost:3000',
   'http://127.0.0.1:3000',
   process.env.FRONTEND_URL,
+  process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null,
 ].filter(Boolean);
 
 app.use(
   cors({
     origin(origin, cb) {
       // Allow requests with no origin (curl, server-side, same-origin)
-      if (!origin || ALLOWED_ORIGINS.includes(origin)) return cb(null, true);
+      if (
+        !origin ||
+        ALLOWED_ORIGINS.includes(origin) ||
+        (process.env.VERCEL && origin.endsWith('.vercel.app'))
+      ) {
+        return cb(null, true);
+      }
       cb(new Error('CORS blocked'));
     },
     methods: ['GET', 'POST', 'DELETE'],
@@ -87,23 +94,29 @@ function rateLimiter(req, res, next) {
 app.use(rateLimiter);
 
 // Clean up rate-limit map every 5 minutes
-setInterval(() => {
+const cleanupTimer = setInterval(() => {
   const cutoff = Date.now() - RATE_WINDOW_MS;
   for (const [ip, entry] of rateMap) {
     if (entry.start < cutoff) rateMap.delete(ip);
   }
 }, 5 * 60 * 1000);
+if (cleanupTimer.unref) cleanupTimer.unref();
 
 // ── Static Files (uploaded audio) ──────────────────────────
-const uploadsDir = path.join(__dirname, 'uploads');
+const isVercel = Boolean(process.env.VERCEL);
+const uploadsDir = isVercel ? '/tmp/uploads' : path.join(__dirname, 'uploads');
 const dataDir = path.join(__dirname, 'data');
-[uploadsDir, dataDir].forEach((d) => {
+[uploadsDir, ...(isVercel ? [] : [dataDir])].forEach((d) => {
   if (!fs.existsSync(d)) fs.mkdirSync(d, { recursive: true });
 });
 
 app.use('/uploads', express.static(uploadsDir));
 
-const MEMORIES_FILE = path.join(dataDir, 'memories.json');
+const SEED_FILE = path.join(dataDir, 'memories.json');
+const MEMORIES_FILE = isVercel ? '/tmp/memories.json' : SEED_FILE;
+if (isVercel && !fs.existsSync(MEMORIES_FILE) && fs.existsSync(SEED_FILE)) {
+  fs.copyFileSync(SEED_FILE, MEMORIES_FILE);
+}
 
 // ── Multer (audio uploads) — strict validation ─────────────
 const storage = multer.diskStorage({
@@ -235,10 +248,14 @@ app.use((err, _req, res, _next) => {
 });
 
 // ── Start ──────────────────────────────────────────────────
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`🙏 AayuSutra API running on http://0.0.0.0:${PORT}`);
-  console.log(`   Health → http://localhost:${PORT}/api/health`);
-  console.log(
-    `   SPEECH_API_KEY: ${process.env.SPEECH_API_KEY ? '✅ loaded' : '⚠️ not set'}`
-  );
-});
+if (require.main === module) {
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`🙏 AayuSutra API running on http://0.0.0.0:${PORT}`);
+    console.log(`   Health → http://localhost:${PORT}/api/health`);
+    console.log(
+      `   SPEECH_API_KEY: ${process.env.SPEECH_API_KEY ? '✅ loaded' : '⚠️ not set'}`
+    );
+  });
+}
+
+module.exports = app;
