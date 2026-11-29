@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
+import { API_BASE } from '../api';
 
 export default function HealthBadge() {
   const [health, setHealth] = useState(null);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    fetch('/api/health')
+    fetch(`${API_BASE}/api/health`)
       .then((r) => r.json())
       .then(setHealth)
       .catch(() => setHealth({ status: 'error', keys: {} }));

@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { API_BASE } from '../api';
 
 /* ── Static Data ───────────────────────────────── */
 const LANGUAGES = [
@@ -181,7 +182,10 @@ export default function VoiceCapture({ context, onSaved }) {
     }
 
     try {
-      const res = await fetch('/api/memories', { method: 'POST', body: fd });
+      const res = await fetch(`${API_BASE}/api/memories`, {
+        method: 'POST',
+        body: fd,
+      });
       if (!res.ok) throw new Error('Server error');
       setMessage({
         type: 'success',

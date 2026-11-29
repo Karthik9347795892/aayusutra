@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { API_BASE } from '../api';
 
 const LANG_LABELS = { 'te-IN': 'తెలుగు', 'hi-IN': 'हिन्दी', 'en-IN': 'English' };
 const CAT_ICONS = {
@@ -20,7 +21,7 @@ export default function MemoryVault() {
   /* Fetch memories on mount */
   const fetchMemories = async () => {
     try {
-      const res = await fetch('/api/memories');
+      const res = await fetch(`${API_BASE}/api/memories`);
       setMemories(await res.json());
     } catch (err) {
       console.error('Fetch failed:', err);
@@ -36,7 +37,7 @@ export default function MemoryVault() {
   const deleteMemory = async (id) => {
     if (!window.confirm('Remove this memory from the vault?')) return;
     try {
-      await fetch(`/api/memories/${id}`, { method: 'DELETE' });
+      await fetch(`${API_BASE}/api/memories/${id}`, { method: 'DELETE' });
       setMemories((prev) => prev.filter((m) => m.id !== id));
     } catch (err) {
       console.error('Delete failed:', err);
@@ -51,7 +52,7 @@ export default function MemoryVault() {
       return;
     }
     if (audioRef.current) audioRef.current.pause();
-    const audio = new Audio(`/uploads/${memory.audioFile}`);
+    const audio = new Audio(`${API_BASE}/uploads/${memory.audioFile}`);
     audioRef.current = audio;
     audio.onended = () => setPlayingId(null);
     audio.onerror = () => setPlayingId(null);

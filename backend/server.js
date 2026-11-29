@@ -163,6 +163,14 @@ const VALID_CATEGORIES = ['Blessings', 'Recipes', 'Life Stories', 'Check-ins'];
 
 // ── Routes ─────────────────────────────────────────────────
 
+app.get('/', (_req, res) => {
+  res.json({
+    status: 'ok',
+    service: 'AayuSutra API',
+    endpoints: ['/api/health', '/api/memories'],
+  });
+});
+
 // Health — reports key status (NEVER the actual key values)
 app.get('/api/health', (_req, res) => {
   res.json({
