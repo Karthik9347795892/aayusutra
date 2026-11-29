@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+*.log
+backend/uploads/
+backend/data/memories.json
+!backend/data/memories.seed.json
+.DS_Store
+Thumbs.db
